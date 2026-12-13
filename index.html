@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رحلة الطاقة | الصف السادس</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div>
+        <strong>رحلة الطاقة</strong>
+        <span>الصف السادس الابتدائي</span>
+      </div>
+    </div>
+    <div class="student">المعلمة: <strong>أماني مصطفى</strong></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav>
+      <button class="nav-item active" data-view="home"><span>⌂</span> الرئيسية</button>
+      <button class="nav-item" data-view="lessons"><span>◫</span> الدروس</button>
+      <button class="nav-item" data-view="lab"><span>⚗</span> المختبر التفاعلي</button>
+      <button class="nav-item" data-view="machines"><span>⚙</span> الآلات البسيطة</button>
+      <button class="nav-item" data-view="quiz"><span>✓</span> تحدي المعرفة</button>
+    </nav>
+    <div class="school-card">
+      <div class="school-logo">A</div>
+      <div>
+        <strong>المدرسة الإسلامية</strong>
+        <small>للتربية والتعليم</small>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">الوحدة السادسة</span>
+          <h1>الطاقة والشغل<br><em>والآلات البسيطة</em></h1>
+          <p>اكتشف كيف تنتقل الطاقة وتتغير، وتعلّم كيف تُسهّل الآلات أداء الشغل.</p>
+          <button class="primary" onclick="showView('lab')">ابدأ المحاكاة <span>←</span></button>
+        </div>
+        <div class="hero-visual" aria-label="رسم طاقة وحركية">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="atom-core">⚡</div>
+          <div class="floating-card card-a">طاقة حركية</div>
+          <div class="floating-card card-b">طاقة وضع</div>
+          <div class="floating-card card-c">شغل</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <article><span class="stat-icon blue">6.1</span><div><strong>أشكال الطاقة</strong><small>10 صور للطاقة</small></div></article>
+        <article><span class="stat-icon green">6.2</span><div><strong>تحولات الطاقة والشغل</strong><small>قانون حفظ الطاقة</small></div></article>
+        <article><span class="stat-icon orange">6.3</span><div><strong>الآلات البسيطة</strong><small>ست آلات أساسية</small></div></article>
+      </div>
+
+      <div class="section-heading"><div><span>خطتك للتعلّم</span><h2>رحلة قصيرة وممتعة</h2></div></div>
+      <div class="journey">
+        <button onclick="showView('lessons')"><b>1</b><span>تعلم المفاهيم</span><small>3 دروس مبسطة</small></button>
+        <div class="journey-line"></div>
+        <button onclick="showView('lab')"><b>2</b><span>جرّب المحاكاة</span><small>قوة ومسافة وشغل</small></button>
+        <div class="journey-line"></div>
+        <button onclick="showView('quiz')"><b>3</b><span>اختبر نفسك</span><small>10 أسئلة تفاعلية</small></button>
+      </div>
+    </section>
+
+    <section id="lessons" class="view">
+      <div class="page-header"><div><span class="eyebrow">محتوى الوحدة</span><h1>الدروس</h1></div></div>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <div class="lesson-number">01</div><div class="lesson-icon">☀</div>
+          <h3>أشكال الطاقة</h3><p>الطاقة الحركية والوضع، والطاقة الكيميائية والنووية والكهربائية والحرارية والصوتية والزلازل والإشعاعية والميكانيكية.</p>
+          <button class="text-button" onclick="openLesson(0)">ابدأ التعلم ←</button>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">02</div><div class="lesson-icon">↻</div>
+          <h3>تحولات الطاقة والشغل</h3><p>قانون حفظ الطاقة، وتحول أشكالها، وحساب الشغل: الشغل = القوة × المسافة.</p>
+          <button class="text-button" onclick="openLesson(1)">ابدأ التعلم ←</button>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">03</div><div class="lesson-icon">⚙</div>
+          <h3>الآلات البسيطة</h3><p>الرافعة والمستوى المائل والوتد والبرغي والعجلة والمحور والبكرة، واستخدامها لتسهيل الشغل.</p>
+          <button class="text-button" onclick="openLesson(2)">ابدأ التعلم ←</button>
+        </article>
+      </div>
+      <div id="lessonPanel" class="lesson-panel hidden"></div>
+    </section>
+
+    <section id="lab" class="view">
+      <div class="page-header"><div><span class="eyebrow">مختبر الشغل والطاقة</span><h1>محاكاة رفع الصندوق</h1></div></div>
+      <div class="lab-layout">
+        <div class="lab-controls">
+          <h3>إعدادات المحاكاة</h3>
+          <label>القوة المبذولة <b><span id="forceVal">20</span> نيوتن</b>
+            <input id="forceRange" type="range" min="10" max="100" value="20">
+          </label>
+          <label>مسافة الرفع <b><span id="distanceVal">2</span> متر</b>
+            <input id="distanceRange" type="range" min="1" max="10" value="2">
+          </label>
+          <div class="formula">الشغل = القوة × المسافة</div>
+          <button id="runLab" class="primary">نفّذ التجربة</button>
+          <button id="resetLab" class="secondary">إعادة الضبط</button>
+        </div>
+        <div class="lab-stage">
+          <div class="sky-dots"></div>
+          <div class="ground"></div>
+          <div id="box" class="box"><span>صندوق</span></div>
+          <div class="ruler"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10م</span></div>
+          <div class="arrow-up">↑</div>
+          <div class="lab-result">
+            <small>الطاقة المنقولّة</small>
+            <strong id="workResult">40 جول</strong>
+          </div>
+        </div>
+      </div>
+      <div class="insight"><span>💡</span><p id="labInsight">زد القوة أو المسافة، وسيتغير مقدار الشغل المبذول.</p></div>
+    </section>
+
+    <section id="machines" class="view">
+      <div class="page-header"><div><span class="eyebrow">مَعْرض الآلات</span><h1>الآلات البسيطة الست</h1></div></div>
+      <div class="machine-grid" id="machineGrid"></div>
+    </section>
+
+    <section id="quiz" class="view">
+      <div class="page-header"><div><span class="eyebrow">اختبر فهمك</span><h1>تحدي المعرفة</h1></div>
+        <div class="score-pill">النتيجة: <strong id="score">0</strong></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-progress"><span id="progressBar"></span></div>
+        <div class="question-meta"><span id="questionNumber">السؤال 1 من 8</span></div>
+        <h2 id="questionText"></h2>
+        <div id="answers" class="answers"></div>
+        <div class="quiz-footer"><button id="nextQuestion" class="primary" disabled>السؤال التالي ←</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
